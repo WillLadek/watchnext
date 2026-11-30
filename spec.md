@@ -2,7 +2,7 @@
 
 ## UC-1 Add a Watchlist Entry
 
-Author: Will Ladek. Status: proposed rules for human review.
+Author: Will Ladek. Status: AI-checked draft; independent human verification not recorded.
 
 Manual entry only. Steps 5-9 from the Story to Spec worksheet. New choices are proposed refinements, not approved SRS changes. The Canvas SwipeFolio spec example was not available for comparison.
 
@@ -64,6 +64,38 @@ Examples: Add A/Movie and keyboard submit -> same result; null -> title error; 1
 
 Boundary: Invalid input types and valid string.
 
+### R8
+
+On startup, no saved list means an empty watchlist. If reading or parsing the saved list fails, show "Could not load your watchlist. Reload to try again.", block adding, and do not overwrite saved data. This feature does not attempt migration or automatic repair.
+
+Examples: missing storage key -> empty list, Add enabled; unreadable saved data -> startup error, Add disabled, no write.
+
+Boundary: missing versus unreadable saved data.
+
+### R9
+
+The Add form starts closed. Opening it creates a blank title and an unselected media type with no error. Successful saving closes the form and clears the draft. Cancel also closes and clears it; reopening starts blank. Validation or saving errors retain the draft instead.
+
+Examples: open -> title "", type ""; successful A/Movie save -> form closed, list gains one; Cancel then reopen -> blank fields; failed save -> form remains open with A/Movie.
+
+Boundary: success/cancel resets versus failure retains input.
+
+### R10
+
+Use JavaScript String.prototype.trim() to define outer whitespace. Validate only on submission; an error remains while fields are edited until the next submit or Cancel. Ignore submissions while the form is closed, without saving or changing entries.
+
+Examples: a title consisting of a tab and newline -> title error; editing an erroneous draft -> prior error stays until resubmit; submit while closed -> unchanged list and no storage call.
+
+Boundary: open versus closed form; whitespace-only versus a nonblank title.
+
+### R11
+
+Loaded JSON must be an array; a parsed non-array follows the R8 startup-error path. Version 1 accepts an array without per-record validation or migration and expects data produced by its own saving layer. Cross-tab synchronization and conflict resolution are out of scope; acceptance checks use one active app instance in one browser profile.
+
+Examples: stored [] -> valid empty list; stored {} -> startup error and no overwrite; an existing valid array -> restored unchanged. Two-tab concurrent editing is outside this feature's guarantee.
+
+Boundary: array versus non-array saved data.
+
 ## Step 7 Acceptance Criteria
 
 | ID | Given | When | Then | Trace |
@@ -82,7 +114,7 @@ Boundary: Invalid input types and valid string.
 
 Entry fields match WatchlistEntry: title, mediaType, status, rating, note. Inputs are not mutated. prepareEntry returns the first applicable error, otherwise an entry with normalized title, status Planned, rating null, and note empty string. finishAdd returns unchanged entries on invalid input or failed save, and appends once only when prepared.ok and saveSucceeded === true. Errors are Enter a title., Choose Movie or TV Show., and Could not save. Try again. Cancel returns unchanged entries and no error. An outer layer performs real saving, form handling, and rendering; invalid input and Cancel make no save request.
 
-16 same-session automated checks passed for validation, normalization, defaults, failure, duplicates, cancel, and nonmutation. These do not prove browser behavior or human verification.
+The initial same-session pure-function check passed 16 tests. A separate fresh-chat implementation passed 12 tests on the initial spec, 16 after R8-R9, and 20 after R10-R11. Browser events and storage were simulated; actual browser reopening and human verification are not claimed.
 
 ## Step 9 Boundary Tests
 
@@ -104,7 +136,11 @@ Entry fields match WatchlistEntry: title, mediaType, status, rating, note. Input
 
 ## Review and AI Use
 
-All worksheet steps are X: AI-generated, not independently human-verified. The separate-chat check has NOT been run, so its before/after decision counts are not supplied. Same-session refinement defined title-error precedence and duplicate-title behavior. Proposed choices need Will to review them. No implementation has been added to the app.
+All worksheet steps remain X: AI-generated, not independently human-verified. The separate-chat exercise was completed in chat 01a22edd-7e2d-76c3-b3b8-db7a0c214ab3 using only Steps 5-7 as its initial project context. Recorded decision counts: initial 18; after R8-R9, 16; after R10-R11, 11. The final run identified 0 behavioral gaps within scope; the 11 remaining choices are discretionary design decisions, not failed acceptance tests. All 20 final tests passed using simulated browser events and persistence. Actual browser reopening is untested. R8-R9 clarified startup errors and form lifecycle; R10-R11 clarified whitespace, validation timing, closed-form submission, loaded JSON shape, and single-instance scope. Proposed product decisions still require Will's independent review. No implementation was added to the WatchNext repository.
+
+## Self-Check Decision Record
+
+The final 11 unspecified design choices were: implementation language/dependencies; layout and styling; extra interface labels; native form control selection; focus and error announcements; presentation of all fields; storage mechanism/key and IDs; synchronous save adapter contract; defensive copying; local server choice; and test tooling. They may be chosen during implementation without changing the stated acceptance behavior.
 
 ## References
 
