@@ -1,12 +1,20 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WatchNext</title><style>
-body{font:16px/1.5 Arial,sans-serif;color:#172334;max-width:850px;margin:32px auto;padding:0 24px}input,select,button{font:inherit;padding:8px;margin:5px}label{display:inline-block}form,li{padding:14px;border:1px solid #ccd3dc;margin:12px 0}ul{padding:0;list-style:none}#error,#load-error{color:#9d1524}[hidden]{display:none}li{white-space:pre-wrap;overflow-wrap:anywhere}button{cursor:pointer}
-</style></head><body><h1>WatchNext</h1><p>Keep track of movies and shows you want to watch.</p>
-<button id="open">Add an entry</button><p id="load-error" role="alert" hidden></p>
-<form id="add-form" hidden novalidate><h2>Add an entry</h2>
-<label>Title <input id="title" autocomplete="off"></label>
-<label>Media type <select id="type"><option value="">Choose a type</option><option>Movie</option><option>TV Show</option></select></label>
-<p id="error" role="alert"></p><button type="submit">Add</button><button id="cancel" type="button">Cancel</button></form>
-<form id="search-form"><label>Search titles <input id="search"></label><label>Filter type <select id="filter-type"><option value="">All types</option><option>Movie</option><option>TV Show</option></select></label><label>Filter status <select id="filter-status"><option value="">All statuses</option><option>Planned</option><option>Watching</option><option>Completed</option></select></label><button type="submit">Search</button></form>
-<p id="empty">No entries yet.</p><ul id="entries" aria-label="Saved entries"></ul><output id="query-time" hidden></output>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A personal movie and television watchlist."><title>WatchNext</title><link rel="stylesheet" href="src/styles.css"></head>
+<body><a class="skip" href="#watchlist">Skip to watchlist</a><main>
+<header><div class="brand-mark" aria-hidden="true">W</div><div><p class="eyebrow">MAKE TIME FOR A GOOD STORY</p><h1>WatchNext</h1><p>Your movies. Your shows. All in one place.</p></div><span class="local-label">Personal watchlist</span></header>
+<div class="intro"><div><h2>Something good is next.</h2><p>Keep a little less in your head, and a little more on your list.</p></div><button id="open" class="primary">+ Add an entry</button></div>
+<p id="load-error" role="alert" class="error" hidden></p>
+<form id="add-form" class="panel" hidden novalidate><h2>Add an entry</h2><div class="add-fields">
+<label for="title">Title<input id="title" autocomplete="off" aria-describedby="error" placeholder="Movie or show title" required></label>
+<label for="type">Media type<select id="type" aria-describedby="error" required><option value="">Choose a type</option><option>Movie</option><option>TV Show</option></select></label></div>
+<p id="error" role="alert" class="error"></p><button type="submit" class="primary">Add</button> <button id="cancel" type="button">Cancel</button></form>
+<div class="stats" aria-label="Watchlist totals"><p><strong id="total-planned">0</strong><span>On the list</span></p><p><strong id="total-watching">0</strong><span>Watching now</span></p><p><strong id="total-completed">0</strong><span>Finished</span></p></div>
+<section aria-labelledby="watchlist"><div class="list-heading"><h2 id="watchlist" tabindex="-1">My watchlist</h2><p id="count"></p></div>
+<form id="search-form" class="panel"><fieldset id="search-fieldset"><legend class="sr-only">Find an entry</legend><div class="search-fields">
+<label for="search">Search titles<input id="search" type="search" autocomplete="off" placeholder="Find your next watch"></label>
+<label for="filter-type">Media type<select id="filter-type"><option value="">All types</option><option>Movie</option><option>TV Show</option></select></label>
+<label for="filter-status">Viewing status<select id="filter-status"><option value="">All statuses</option><option>Planned</option><option>Watching</option><option>Completed</option></select></label></div>
+<button type="submit">Search</button> <button id="clear" class="quiet" type="button">Clear filters</button></fieldset></form>
+<p id="notice" role="status" aria-live="polite"></p><p id="empty" class="panel empty">Your watchlist is empty.</p><ul id="entries" aria-label="Saved entries"></ul></section>
+<footer><span>WatchNext · Will Ladek</span><span>Saved in this browser. Clearing browser data removes your list.</span></footer></main><output id="query-time" hidden></output>
 <script src="src/watchlist-entry.js"></script><script src="src/watchlist.js"></script><script src="src/app.js"></script></body></html>

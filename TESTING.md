@@ -1,31 +1,43 @@
-# WatchNext testing milestone
-Run from the repository root with a recent Node.js LTS:
-1. npm install
-2. npm test -- --runInBand
-3. npm run test:coverage
+# WatchNext final testing
 
-The locked dependency version is in package-lock.json. No generated dependencies are committed.
+## Run
 
-Serve the root with any local static HTTP server, for example:
-python -m http.server 9421 --bind 127.0.0.1
-Open http://127.0.0.1:9421/index.html for the tested app.
-Open http://127.0.0.1:9421/tests/browser-checks.html for the 200-entry performance fixture.
-The test page replaces data on that local test origin. Use a dedicated test origin.
+Use Node.js with npm. From the repository root:
 
-Design mapping:
-- src/watchlist-entry.js implements creation/validation for WatchlistEntry.
-- src/watchlist.js implements Watchlist collection, saving, status changes, and queries.
-- src/app.js is the browser integration layer; its branches are not included in the two-module Jest coverage claim.
+```sh
+npm ci
+npm test -- --runInBand
+npm run test:coverage
+npm start
+```
 
-The earlier isolated prototype used "type". This implementation uses "mediaType" to match the SRS and class diagram. Legacy records are not migrated; use a clean test origin.
+The app opens at http://localhost:8080. A separate port must be used for browser fixtures, so tests do not share the normal app's storage. For example, in PowerShell use `$env:PORT=8081` followed by `node server.js`, then open http://localhost:8081/tests/acceptance.html. The acceptance page saves the original list, runs its fixtures, and restores the original list in its final step. Do not close it during a run.
 
-Actual run evidence: evidence/jest-output.txt, evidence/jest-results.json,
-evidence/coverage/coverage-summary.json, evidence/browser-performance.json,
-and evidence/browser-keyboard.json.
-Results: 21 Jest tests passed, two suites; all 20 browser timing trials passed
-2 seconds (maximum 211.1 ms). Keyboard Add and Save status flows passed.
-Real browser reload restored saved status separately. An entire browser restart
-and a human accessibility audit were not performed.
+## Actual final results — December 11, 2026
 
-AI assistance: the implementation, tests, worksheet, and execution were produced
-with Codex assistance. Human-independent checking is not claimed.
+- 52 Jest tests passed in 3 suites. Full per-case results: `evidence/final-test-case-results.json`.
+- Two-module coverage: 100% lines, 100% functions, 96.72% statements, 90.16% branches. See `evidence/coverage/coverage-summary.json`.
+- All 28 browser acceptance checks passed. See `evidence/final-browser-acceptance.json`.
+- Performance: 200 entries, 20 queries, 2,000 ms limit per trial; max 220.9 ms, mean 43.775 ms. The Chrome-based browser measured from query-handler start through the first animation-frame callback after the real DOM update. This is not a full-paint or network benchmark.
+- Reliability: 200 entries retained every saved field across 10 actual frame/page reloads. This does not prove a complete browser restart. That part of NFR-3 is unverified.
+- Keyboard: UC-1 Add and UC-2 Save status completed with keyboard input. Reload persistence was checked separately using browser navigation. See `evidence/final-keyboard.json`. This is not a human accessibility audit.
+
+Earlier `jest-*`, `browser-performance.json`, and `browser-keyboard.json` files are historical testing-milestone evidence for the smaller app. They must not be presented as new measurements for the final interface.
+
+## Regression found and fixed
+
+The first full browser run after adding rating/note controls passed the functional checks and ten reloads but failed the two-second performance requirement. That failed result is kept in `evidence/final-browser-before-optimization.json`. The UI was rebuilding every entry and all editing controls on each search. It now reuses entry elements for queries and creates rating/note controls when opened. The rerun passed all 20 timing trials. This is an observed failure and repair, not a claimed human discovery.
+
+Another fix removed value-based lookup for duplicate titles. Queries now return the collection index with each entry, so saving the second identical entry updates the second entry. Both unit and browser checks cover that behavior.
+
+## Coverage scope
+
+Jest collects coverage for `src/watchlist-entry.js` and `src/watchlist.js` only. `src/app.js`, `server.js`, HTML, CSS, keyboard input, and actual browser storage are outside that Jest percentage. The browser acceptance page checks integration through the real app. It uses programmatic form actions, so the separate keyboard check is still needed.
+
+Unit checks include title boundaries, valid/invalid types, defaults, duplicate entries, status changes, unchanged status, rating boundaries and invalid input, note isolation, stored-data validation, failed writes, copy isolation, and combined queries. Storage-failure unit checks use a store that throws before committing the change.
+
+## Remaining manual check for NFR-3
+
+On the actual presentation laptop in Chrome, run the 200-entry fixture, save a reference copy of all five fields, close Chrome normally, reopen the same profile and the same address/port, and compare the complete list with the reference. Record the outcome rather than calling this passed in advance. Do not clear browser data, use a private window, or switch the app's address or port.
+
+AI assistance was used for the implementation, test code, and automated checks. Human review and human-only modeling evidence are not inferred from automation.

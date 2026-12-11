@@ -1,1 +1,26 @@
-{"name":"watchnext","version":"1.0.0","private":true,"scripts":{"test":"jest --verbose","test:coverage":"jest --verbose --coverage --runInBand"},"jest":{"testEnvironment":"node","collectCoverageFrom":["src/watchlist-entry.js","src/watchlist.js"],"coverageReporters":["text","json-summary","lcov"],"coverageDirectory":"evidence/coverage"},"devDependencies":{"jest":"^30.5.2"}}
+{
+  "name": "watchnext",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "jest --verbose",
+    "test:coverage": "jest --verbose --coverage --runInBand",
+    "start": "node server.js"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": [
+      "src/watchlist-entry.js",
+      "src/watchlist.js"
+    ],
+    "coverageReporters": [
+      "text",
+      "json-summary",
+      "lcov"
+    ],
+    "coverageDirectory": "evidence/coverage"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}

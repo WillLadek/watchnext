@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>WatchNext acceptance checks</title><style>body{font:16px/1.5 Arial;margin:24px;background:#f5f6f8;color:#172334}button{font:inherit;padding:10px}pre{white-space:pre-wrap}iframe{width:100%;height:550px;border:1px solid #aaa}</style></head><body><h1>WatchNext final acceptance checks</h1><p>Runs against the real app in the frame. This test temporarily replaces this origin's watchlist and restores the original data when finished. Use a separate test origin. Reload tests cover page reloads, not an entire browser restart.</p><button id="run">Run acceptance checks</button><pre id="result">Not run</pre><iframe id="app" title="WatchNext under test" src="../index.html"></iframe><script>
+const key='watchnext.entries.v1',frame=document.getElementById('app'),output=document.getElementById('result');
+async function load(){await new Promise((resolve,reject)=>{frame.onload=resolve;frame.onerror=reject;frame.src='../index.html?test='+Date.now();});}
+document.getElementById('run').onclick=async()=>{
+ const original=localStorage.getItem(key),cases=[];document.getElementById('run').disabled=true;output.textContent='Running...';
+ const check=(name,passed)=>{cases.push({name,passed});if(!passed)throw new Error(name);};
+ const data=()=>JSON.parse(localStorage.getItem(key)||'[]');let result;
+ try{
+ localStorage.setItem(key,'[]');await load();let d=frame.contentDocument;
+ const add=(title,type)=>{d.getElementById('open').click();d.getElementById('title').value=title;d.getElementById('type').value=type;d.getElementById('add-form').requestSubmit();};
+ add('   ','Movie');check('REQ-2: whitespace title rejected with visible error',data().length===0&&d.getElementById('error').textContent==='Enter a title.');d.getElementById('cancel').click();
+ add('Arrival','');check('REQ-3: missing media type rejected',data().length===0&&d.getElementById('error').textContent.includes('Choose'));d.getElementById('cancel').click();
+ add(' A ','Movie');check('UC-1 / REQ-1,4,5: title trimmed, one character accepted, Planned displayed',data()[0].title==='A'&&data()[0].status==='Planned'&&d.getElementById('entries').textContent.includes('Planned'));
+ add('A','Movie');add('Arrival','TV Show');
+ d.getElementById('status-1').value='Watching';d.getElementById('save-status-1').click();check('UC-2 / REQ-6: only selected duplicate changed',data()[0].status==='Planned'&&data()[1].status==='Watching');
+ d.getElementById('status-1').value='Completed';d.querySelectorAll('.entry')[1].querySelector('.quiet').click();check('REQ-7: cancel restores prior selection without save',data()[1].status==='Watching'&&d.getElementById('status-1').value==='Watching');
+ d.querySelectorAll('.entry')[1].querySelector('summary').click();d.getElementById('rating-1').value='5';d.getElementById('save-rating-1').click();check('REQ-12: upper rating boundary saved',data()[1].rating===5);
+ for(const value of ['0','6','1.5','abc']){d.getElementById('rating-1').value=value;d.getElementById('save-rating-1').click();check('REQ-13: rating '+value+' rejected; prior 5 retained',data()[1].rating===5&&d.getElementById('entry-error-1').textContent.includes('whole number'));}
+ d.getElementById('rating-1').value='';d.getElementById('save-rating-1').click();check('REQ-12: blank rating clears value',data()[1].rating===null);
+ d.getElementById('rating-1').value='1';d.getElementById('save-rating-1').click();check('REQ-12: lower rating boundary saved',data()[1].rating===1);
+ const before=data();d.getElementById('note-1').value='Line one\n<script>literal text<\/script>';d.getElementById('save-note-1').click();check('REQ-14: note saved without changing other fields',JSON.stringify(data())===JSON.stringify(before.map((e,i)=>i===1?{...e,note:'Line one\n<script>literal text<\/script>'}:e)));
+ await load();d=frame.contentDocument;d.querySelectorAll('.entry')[1].querySelector('summary').click();check('REQ-8: status/rating/multiline note restored after page reload',d.getElementById('status-1').value==='Watching'&&d.getElementById('rating-1').value==='1'&&d.getElementById('note-1').value==='Line one\n<script>literal text<\/script>');
+ d.getElementById('search').value='aRr';d.getElementById('search-form').requestSubmit();check('REQ-9: case-insensitive substring search',d.querySelectorAll('.entry').length===1&&d.getElementById('entries').textContent.includes('Arrival'));
+ d.getElementById('search').value='a';d.getElementById('filter-type').value='Movie';d.getElementById('filter-status').value='Watching';d.getElementById('search-form').requestSubmit();check('REQ-10: title/type/status conditions combined',d.querySelectorAll('.entry').length===1&&d.getElementById('entries').textContent.includes('Watching'));
+ d.getElementById('clear').click();check('REQ-11: clear restores full list',d.querySelectorAll('.entry').length===3&&d.getElementById('search').value==='');
+ const fixture=Array.from({length:200},(_,i)=>({title:'Title '+i,mediaType:i%2?'Movie':'TV Show',status:['Planned','Watching','Completed'][i%3],rating:i%6||null,note:'Note '+i+'\nSecond line'}));
+ localStorage.setItem(key,JSON.stringify(fixture));const reloads=[];
+ for(let i=0;i<10;i++){await load();d=frame.contentDocument;const pass=JSON.stringify(data())===JSON.stringify(fixture)&&d.querySelectorAll('.entry').length===200&&fixture.every((e,n)=>d.getElementById('status-'+n).value===e.status&&d.getElementById('entry-title-'+n).textContent===e.title);reloads.push(pass);check('NFR-3: page reload '+(i+1)+' preserves 200 entries and all fields',pass);}
+ const times=[];for(let i=0;i<20;i++){const w=frame.contentWindow;d.getElementById('search').value=i%2?'Title':'199';d.getElementById('filter-type').value=i%3?'':'Movie';const done=new Promise(resolve=>w.addEventListener('watchnext-query-complete',e=>resolve(e.detail),{once:true}));d.getElementById('search-form').requestSubmit();times.push(await done);}
+ check('NFR-1: all 20 searches/filters complete within 2000 ms with 200 entries',times.every(ms=>ms<=2000));
+ result={date:new Date().toISOString(),userAgent:navigator.userAgent,pass:true,cases,performance:{entries:200,trials:20,thresholdMs:2000,maxMs:Math.max(...times),meanMs:times.reduce((a,b)=>a+b)/20,timesMs:times},reliability:{pageReloads:10,entries:200,allFieldsPreserved:reloads.every(Boolean),fullBrowserRestart:'not tested'},keyboard:'separate manual browser check'};
+ }catch(error){result={date:new Date().toISOString(),pass:false,error:error.message,cases};}
+ finally{if(original===null)localStorage.removeItem(key);else localStorage.setItem(key,original);await load();document.getElementById('run').disabled=false;}
+ output.textContent=JSON.stringify(result,null,2);
+};
+</script></body></html>

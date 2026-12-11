@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-11T21:19:35.865Z",
+  "requirement": "NFR-2",
+  "pass": true,
+  "flow": "Keyboard opened Add, typed Interstellar, selected Movie, submitted; Tab navigated through search, filters, Search, Clear filters, status, and Save status. Down selected Watching. No mouse input was used in these flows.",
+  "observed": "Interstellar was displayed as Movie / Watching. Reload was checked separately using the browser reload API.",
+  "scope": "Browser keyboard automation; not a human accessibility audit."
+}

@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-11",
+  "suites": 3,
+  "tests": 52,
+  "success": true,
+  "scope": [
+    "src/watchlist-entry.js",
+    "src/watchlist.js"
+  ],
+  "cases": [
+    {
+      "name": "Final SRS requirements REQ-12 accepts rating boundary/value 1 and keeps other fields",
+      "status": "passed",
+      "durationMs": 6
+    },
+    {
+      "name": "Final SRS requirements REQ-12 accepts rating boundary/value 5 and keeps other fields",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements REQ-12 accepts rating boundary/value 3 and keeps other fields",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements REQ-12 accepts rating boundary/value null and keeps other fields",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements REQ-13 rejects invalid rating 0 without replacing saved data",
+      "status": "passed",
+      "durationMs": 12
+    },
+    {
+      "name": "Final SRS requirements REQ-13 rejects invalid rating 6 without replacing saved data",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements REQ-13 rejects invalid rating 1.5 without replacing saved data",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements REQ-13 rejects invalid rating -1 without replacing saved data",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "Final SRS requirements REQ-13 rejects invalid rating NaN without replacing saved data",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements REQ-13 rejects invalid rating Infinity without replacing saved data",
+      "status": "passed",
+      "durationMs": 2
+    },
+    {
+      "name": "Final SRS requirements REQ-13 rejects invalid rating 4 without replacing saved data",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements REQ-13 rejects invalid rating undefined without replacing saved data",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements REQ-14 replaces text note without changing other fields: Updated note",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "Final SRS requirements REQ-14 replaces text note without changing other fields: ",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements REQ-14 replaces text note without changing other fields: Line one\nLine two <script>not code</script>",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements REQ-14 rejects non-text notes",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements rejects unknown entry in setRating",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements rejects unknown entry in setNote",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements UC-2 selecting the current status leaves storage unchanged",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements REQ-6 duplicate entries retain distinct indexes after filtering",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "Final SRS requirements REQ-11 clearing all conditions restores every entry without changing data",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "Final SRS requirements failed setStatus preserves every saved field",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements failed setRating preserves every saved field",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements failed setNote preserves every saved field",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "Final SRS requirements invalid stored entry is rejected without a write: null",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements invalid stored entry is rejected without a write: {\n  title: '',\n  mediaType: 'Movie',\n  status: 'Watching',\n  rating: 4,\n  note: 'Watch again'\n}",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements invalid stored entry is rejected without a write: {\n  title: 'Arrival',\n  mediaType: 'Film',\n  status: 'Watching',\n  rating: 4,\n  note: 'Watch again'\n}",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "Final SRS requirements invalid stored entry is rejected without a write: {\n  title: 'Arrival',\n  mediaType: 'Movie',\n  status: 'Paused',\n  rating: 4,\n  note: 'Watch again'\n}",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "Final SRS requirements invalid stored entry is rejected without a write: {\n  title: 'Arrival',\n  mediaType: 'Movie',\n  status: 'Watching',\n  rating: 7,\n  note: 'Watch again'\n}",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Final SRS requirements invalid stored entry is rejected without a write: {\n  title: 'Arrival',\n  mediaType: 'Movie',\n  status: 'Watching',\n  rating: 4,\n  note: 42\n}",
+      "status": "passed",
+      "durationMs": 7
+    },
+    {
+      "name": "Final SRS requirements REQ-8 / NFR-3 model storage round trips preserve 200 entries over ten reopenings",
+      "status": "passed",
+      "durationMs": 54
+    },
+    {
+      "name": "Watchlist (design class module) TC-07 saved entry fields survive a new model instance",
+      "status": "passed",
+      "durationMs": 2
+    },
+    {
+      "name": "Watchlist (design class module) TC-08 failed saving does not commit a new entry",
+      "status": "passed",
+      "durationMs": 9
+    },
+    {
+      "name": "Watchlist (design class module) TC-01 add appends one entry; duplicates stay distinct",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "Watchlist (design class module) status change saves only the selected entry",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "Watchlist (design class module) rejects invalid status/index -1 Watching",
+      "status": "passed",
+      "durationMs": 3
+    },
+    {
+      "name": "Watchlist (design class module) rejects invalid status/index 2 Watching",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Watchlist (design class module) rejects invalid status/index 0.5 Watching",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Watchlist (design class module) rejects invalid status/index 0 Paused",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "Watchlist (design class module) rejects a non-array stored list",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Watchlist (design class module) query combines case-insensitive title, type, and status filters",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Watchlist (design class module) returned data does not expose mutable internal entries",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "WatchlistEntry (design class module) TC-01 validates title/type boundaries",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "WatchlistEntry (design class module) TC-02 validates title/type boundaries",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "WatchlistEntry (design class module) TC-03 validates title/type boundaries",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "WatchlistEntry (design class module) TC-04 validates title/type boundaries",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "WatchlistEntry (design class module) TC-05 validates title/type boundaries",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "WatchlistEntry (design class module) BOUND-ABOVE validates title/type boundaries",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "WatchlistEntry (design class module) NONSTRING validates title/type boundaries",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "WatchlistEntry (design class module) VALID-TV validates title/type boundaries",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "WatchlistEntry (design class module) TC-06 new entries have the Planned status",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "WatchlistEntry (design class module) invalid creation throws instead of returning an entry",
+      "status": "passed",
+      "durationMs": 10
+    }
+  ]
+}

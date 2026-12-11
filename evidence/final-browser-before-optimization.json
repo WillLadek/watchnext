@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-11T21:16:35.395Z",
+  "pass": false,
+  "error": "NFR-1: all 20 searches/filters complete within 2000 ms with 200 entries",
+  "cases": [
+    {
+      "name": "REQ-2: whitespace title rejected with visible error",
+      "passed": true
+    },
+    {
+      "name": "REQ-3: missing media type rejected",
+      "passed": true
+    },
+    {
+      "name": "UC-1 / REQ-1,4,5: title trimmed, one character accepted, Planned displayed",
+      "passed": true
+    },
+    {
+      "name": "UC-2 / REQ-6: only selected duplicate changed",
+      "passed": true
+    },
+    {
+      "name": "REQ-7: cancel restores prior selection without save",
+      "passed": true
+    },
+    {
+      "name": "REQ-12: upper rating boundary saved",
+      "passed": true
+    },
+    {
+      "name": "REQ-13: rating 0 rejected; prior 5 retained",
+      "passed": true
+    },
+    {
+      "name": "REQ-13: rating 6 rejected; prior 5 retained",
+      "passed": true
+    },
+    {
+      "name": "REQ-13: rating 1.5 rejected; prior 5 retained",
+      "passed": true
+    },
+    {
+      "name": "REQ-13: rating abc rejected; prior 5 retained",
+      "passed": true
+    },
+    {
+      "name": "REQ-12: blank rating clears value",
+      "passed": true
+    },
+    {
+      "name": "REQ-12: lower rating boundary saved",
+      "passed": true
+    },
+    {
+      "name": "REQ-14: note saved without changing other fields",
+      "passed": true
+    },
+    {
+      "name": "REQ-8: status/rating/multiline note restored after page reload",
+      "passed": true
+    },
+    {
+      "name": "REQ-9: case-insensitive substring search",
+      "passed": true
+    },
+    {
+      "name": "REQ-10: title/type/status conditions combined",
+      "passed": true
+    },
+    {
+      "name": "REQ-11: clear restores full list",
+      "passed": true
+    },
+    {
+      "name": "NFR-3: page reload 1 preserves 200 entries and all fields",
+      "passed": true
+    },
+    {
+      "name": "NFR-3: page reload 2 preserves 200 entries and all fields",
+      "passed": true
+    },
+    {
+      "name": "NFR-3: page reload 3 preserves 200 entries and all fields",
+      "passed": true
+    },
+    {
+      "name": "NFR-3: page reload 4 preserves 200 entries and all fields",
+      "passed": true
+    },
+    {
+      "name": "NFR-3: page reload 5 preserves 200 entries and all fields",
+      "passed": true
+    },
+    {
+      "name": "NFR-3: page reload 6 preserves 200 entries and all fields",
+      "passed": true
+    },
+    {
+      "name": "NFR-3: page reload 7 preserves 200 entries and all fields",
+      "passed": true
+    },
+    {
+      "name": "NFR-3: page reload 8 preserves 200 entries and all fields",
+      "passed": true
+    },
+    {
+      "name": "NFR-3: page reload 9 preserves 200 entries and all fields",
+      "passed": true
+    },
+    {
+      "name": "NFR-3: page reload 10 preserves 200 entries and all fields",
+      "passed": true
+    },
+    {
+      "name": "NFR-1: all 20 searches/filters complete within 2000 ms with 200 entries",
+      "passed": false
+    }
+  ]
+}
