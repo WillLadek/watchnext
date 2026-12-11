@@ -1,0 +1,13 @@
+--------------------|---------|----------|---------|---------|-------------------
+File                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+--------------------|---------|----------|---------|---------|-------------------
+All files           |   95.23 |     92.3 |     100 |     100 |                   
+ watchlist-entry.js |   93.33 |    92.85 |     100 |     100 | 1                 
+ watchlist.js       |   96.29 |       92 |     100 |     100 | 1                 
+--------------------|---------|----------|---------|---------|-------------------
+Test Suites: 2 passed, 2 total
+Tests:       21 passed, 21 total
+Snapshots:   0 total
+Time:        8.538 s
+Ran all test suites.
+Test results written to: evidence\jest-results.json

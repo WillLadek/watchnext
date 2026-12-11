@@ -1,0 +1,6 @@
+{
+ "case":"TC-10","requirement":"NFR-2","pass":true,
+ "actions":"Enter to open; type KeyboardLab; Tab; ArrowDown to Movie; Tab; Enter to Add. Tab through Search and filters; search KeyboardLab; Tab to status; ArrowDown to Watching; Tab; Enter to Save status. No mouse action on the app.",
+ "observed":"KeyboardLab — Movie — Watching was displayed after saving. A separate browser navigation reload restored the entry among 201 saved entries.",
+ "limitation":"Control+r was not handled by the in-app browser. Reload persistence was checked separately with browser navigation. Keyboard-event automation is not a human accessibility audit."
+}

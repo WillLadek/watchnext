@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>WatchNext performance evidence</title></head>
+<body style="font:16px Arial;margin:24px"><h1>WatchNext NFR-1 performance check</h1><p>Uses a separate 200-entry fixture on this local test origin. Each trial submits a query to the actual app and measures from handler start through the next animation frame. Existing data on this test origin is replaced by the fixture.</p>
+<button id="run">Run 20 query trials</button><pre id="results" style="white-space:pre-wrap">Not run</pre><iframe id="app" src="../index.html" style="width:100%;height:500px" title="WatchNext under test"></iframe>
+<script>
+document.getElementById('run').onclick=async()=>{
+ const result=document.getElementById('results');result.textContent='Running...';
+ const entries=Array.from({length:200},(_,i)=>({title:'Title '+i,mediaType:i%2?'Movie':'TV Show',status:i%3?'Planned':'Watching',rating:null,note:''}));
+ localStorage.setItem('watchnext.entries.v1',JSON.stringify(entries));
+ const frame=document.getElementById('app');
+ await new Promise(resolve=>{frame.onload=resolve;frame.src='../index.html?fixture=200';});
+ const times=[];
+ for(let i=0;i<20;i++){
+  const w=frame.contentWindow,d=frame.contentDocument;
+  d.getElementById('search').value=i%2?'Title':'199';d.getElementById('filter-type').value=i%3?'':'Movie';
+  const done=new Promise(resolve=>w.addEventListener('watchnext-query-complete',e=>resolve(e.detail),{once:true}));
+  d.getElementById('search-form').requestSubmit();times.push(await done);
+ }
+ result.textContent=JSON.stringify({case:'TC-09',requirement:'NFR-1',entries:200,trials:20,thresholdMs:2000,maxMs:Math.max(...times),meanMs:times.reduce((a,b)=>a+b)/20,timesMs:times,pass:times.every(t=>t<=2000),userAgent:navigator.userAgent,date:new Date().toISOString()},null,2);
+};
+</script></body></html>

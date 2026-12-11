@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WatchNext</title><style>
+body{font:16px/1.5 Arial,sans-serif;color:#172334;max-width:850px;margin:32px auto;padding:0 24px}input,select,button{font:inherit;padding:8px;margin:5px}label{display:inline-block}form,li{padding:14px;border:1px solid #ccd3dc;margin:12px 0}ul{padding:0;list-style:none}#error,#load-error{color:#9d1524}[hidden]{display:none}li{white-space:pre-wrap;overflow-wrap:anywhere}button{cursor:pointer}
+</style></head><body><h1>WatchNext</h1><p>Keep track of movies and shows you want to watch.</p>
+<button id="open">Add an entry</button><p id="load-error" role="alert" hidden></p>
+<form id="add-form" hidden novalidate><h2>Add an entry</h2>
+<label>Title <input id="title" autocomplete="off"></label>
+<label>Media type <select id="type"><option value="">Choose a type</option><option>Movie</option><option>TV Show</option></select></label>
+<p id="error" role="alert"></p><button type="submit">Add</button><button id="cancel" type="button">Cancel</button></form>
+<form id="search-form"><label>Search titles <input id="search"></label><label>Filter type <select id="filter-type"><option value="">All types</option><option>Movie</option><option>TV Show</option></select></label><label>Filter status <select id="filter-status"><option value="">All statuses</option><option>Planned</option><option>Watching</option><option>Completed</option></select></label><button type="submit">Search</button></form>
+<p id="empty">No entries yet.</p><ul id="entries" aria-label="Saved entries"></ul><output id="query-time" hidden></output>
+<script src="src/watchlist-entry.js"></script><script src="src/watchlist.js"></script><script src="src/app.js"></script></body></html>

@@ -1,0 +1,112 @@
+{
+  "suites": 2,
+  "tests": 21,
+  "success": true,
+  "cases": [
+    {
+      "name": "Watchlist (design class module) TC-07 saved entry fields survive a new model instance",
+      "status": "passed",
+      "durationMs": 6
+    },
+    {
+      "name": "Watchlist (design class module) TC-08 failed saving does not commit a new entry",
+      "status": "passed",
+      "durationMs": 11
+    },
+    {
+      "name": "Watchlist (design class module) TC-01 add appends one entry; duplicates stay distinct",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "Watchlist (design class module) status change saves only the selected entry",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "Watchlist (design class module) rejects invalid status/index -1 Watching",
+      "status": "passed",
+      "durationMs": 3
+    },
+    {
+      "name": "Watchlist (design class module) rejects invalid status/index 2 Watching",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Watchlist (design class module) rejects invalid status/index 0.5 Watching",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Watchlist (design class module) rejects invalid status/index 0 Paused",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "Watchlist (design class module) rejects a non-array stored list",
+      "status": "passed",
+      "durationMs": 3
+    },
+    {
+      "name": "Watchlist (design class module) query combines case-insensitive title, type, and status filters",
+      "status": "passed",
+      "durationMs": 2
+    },
+    {
+      "name": "Watchlist (design class module) returned data does not expose mutable internal entries",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "WatchlistEntry (design class module) TC-01 validates title/type boundaries",
+      "status": "passed",
+      "durationMs": 2
+    },
+    {
+      "name": "WatchlistEntry (design class module) TC-02 validates title/type boundaries",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "WatchlistEntry (design class module) TC-03 validates title/type boundaries",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "WatchlistEntry (design class module) TC-04 validates title/type boundaries",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "WatchlistEntry (design class module) TC-05 validates title/type boundaries",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "WatchlistEntry (design class module) BOUND-ABOVE validates title/type boundaries",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "WatchlistEntry (design class module) NONSTRING validates title/type boundaries",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "WatchlistEntry (design class module) VALID-TV validates title/type boundaries",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "WatchlistEntry (design class module) TC-06 new entries have the Planned status",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "WatchlistEntry (design class module) invalid creation throws instead of returning an entry",
+      "status": "passed",
+      "durationMs": 10
+    }
+  ]
+}

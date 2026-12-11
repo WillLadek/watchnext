@@ -1,0 +1,8 @@
+{
+ "case":"TC-09","requirement":"NFR-1","entries":200,"trials":20,"thresholdMs":2000,
+ "maxMs":211.10000002384186,"meanMs":53.11500000059605,
+ "timesMs":[4.899999976158142,106.30000001192093,8.900000035762787,34.30000001192093,7.399999976158142,211.10000002384186,9,175.69999998807907,10,43.80000001192093,6.899999976158142,131,18.30000001192093,50.39999997615814,10.199999988079071,70.19999998807907,6.200000047683716,93.80000001192093,9.899999976158142,54],
+ "pass":true,"userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+ "date":"2026-12-11T20:38:15.923Z",
+ "measurement":"Chrome-based in-app browser. Handler start to first animation-frame callback after actual list DOM update; not a full paint or external network benchmark."
+}
