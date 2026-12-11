@@ -8,8 +8,10 @@
  function render(){
   const all=list.all(),visible=list.query($('search').value,$('filter-type').value,$('filter-status').value);
   $('empty').hidden=visible.length>0;$('empty').textContent=all.length?'No matching titles.':'No entries yet.';
+  const usedIndexes=new Set();
   const nodes=visible.map(entry=>{
-   const index=all.findIndex(e=>e.title===entry.title&&e.mediaType===entry.mediaType&&e.status===entry.status&&e.rating===entry.rating&&e.note===entry.note);
+   const index=all.findIndex((e,i)=>!usedIndexes.has(i)&&e.title===entry.title&&e.mediaType===entry.mediaType&&e.status===entry.status&&e.rating===entry.rating&&e.note===entry.note);
+   usedIndexes.add(index);
    const li=document.createElement('li');const text=document.createElement('p');text.textContent=entry.title+' — '+entry.mediaType+' — '+entry.status;li.append(text);
    const label=document.createElement('label');label.textContent='Status for '+entry.title+' ';
    const select=document.createElement('select');select.setAttribute('aria-label','Status for '+entry.title);
